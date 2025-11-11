@@ -31,8 +31,8 @@ sudo apt install cockpit-navigator
 ### Direct from .deb
 Installing this way may work for other versions of Ubuntu and Debian, but it is unsupported. You won't get automatic updates this way.
 ```bash
-curl -LO https://github.com/45Drives/cockpit-navigator/releases/download/v0.5.15/cockpit-navigator_0.5.15-1jammy_all.deb
-sudo apt install ./cockpit-navigator_0.5.15-1jammy_all.deb
+curl -LO https://github.com/45Drives/cockpit-navigator/releases/download/v0.6.0/cockpit-navigator_0.6.0-1jammy_all.deb
+sudo apt install ./cockpit-navigator_0.6.0-1jammy_all.deb
 ```
 ## Rocky 8, Rocky 9
 ### From 45Drives Repo (Recommended)
@@ -44,7 +44,7 @@ sudo dnf install cockpit-navigator
 Installing this way may work for other versions of Rocky/Centos/RHEL/Fedora/etc, but it is unsupported. You won't get automatic updates this way.
 ```bash
 # dnf or yum
-sudo dnf install https://github.com/45Drives/cockpit-navigator/releases/download/v0.5.15/cockpit-navigator-0.5.15-1.el8.noarch.rpm
+sudo dnf install https://github.com/45Drives/cockpit-navigator/releases/download/v0.6.0/cockpit-navigator-0.6.0-1.el8.noarch.rpm
 ```
 ## Generic Installation from Source
 1. Install Dependencies
