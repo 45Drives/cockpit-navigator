@@ -1,3 +1,9 @@
+cockpit-navigator (0.5.15-1bookworm) bookworm; urgency=medium
+
+  * Explicitly end options list before expanding arguments for all spawned commands
+
+ -- Josh Boudreau <jboudreau@45drives.com>  Fri, 1 Jan 2027 14:32:56 -0400
+
 cockpit-navigator (0.5.14-1bookworm) bookworm; urgency=medium
 
   * fix: remove cockpit-system, cockpit-storaged, cockpit-packagekit from debian
