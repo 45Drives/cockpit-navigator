@@ -1,3 +1,9 @@
+cockpit-navigator (0.6.2-1trixie) trixie; urgency=medium
+
+  * Explicitly end options list before expanding arguments for all spawned commands
+
+ -- Josh Boudreau <jboudreau@45drives.com>  Fri, 1 Jan 2027 15:41:35 -0400
+
 cockpit-navigator (0.5.15-1trixie) trixie; urgency=medium
 
   * Explicitly end options list before expanding arguments for all spawned commands

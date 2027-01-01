@@ -11,3 +11,7 @@
 ## Cockpit Navigator 0.6.1-1
 
 * Fix permissions check while uploading file and overwriting existing
+
+## Cockpit Navigator 0.6.2-1
+
+* Explicitly end options list before expanding arguments for all spawned commands
