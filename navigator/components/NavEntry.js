@@ -205,7 +205,7 @@ export class NavEntry {
 	chmod(new_perms) {
 		return new Promise((resolve, reject) => {
 			var proc = cockpit.spawn(
-				["chmod", (new_perms & 0o777).toString(8), this.path_str()],
+				["chmod", (new_perms & 0o777).toString(8), "--", this.path_str()],
 				{superuser: "try", err: "out"}
 			);
 			proc.done((data) => {
@@ -241,7 +241,7 @@ export class NavEntry {
 					arg += ":" + new_group;
 			}
 			var proc = cockpit.spawn(
-				[cmd, arg, this.path_str()],
+				[cmd, "--", arg, this.path_str()],
 				{superuser: "try", err: "out"}
 			);
 			proc.done((data) => {
@@ -261,7 +261,7 @@ export class NavEntry {
 	mv(new_path) {
 		return new Promise((resolve, reject) => {
 			var proc = cockpit.spawn(
-				["mv", "-n", this.path_str(), [this.nav_window_ref.pwd().path_str(), new_path].join("/")],
+				["mv", "-n", "--", this.path_str(), [this.nav_window_ref.pwd().path_str(), new_path].join("/")],
 				{superuser: "try", err: "out"}
 			);
 			proc.done((data) => {

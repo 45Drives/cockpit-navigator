@@ -76,7 +76,7 @@ export class NavFile extends NavEntry {
 	rm() {
 		return new Promise((resolve, reject) => {
 			var proc = cockpit.spawn(
-				["rm", "-f", this.path_str()],
+				["rm", "-f", "--", this.path_str()],
 				{ superuser: "try", err: "out" }
 			);
 			proc.done((data) => {
@@ -92,7 +92,7 @@ export class NavFile extends NavEntry {
 		async function isEditable(path, fileSize) {
 			if (fileSize === 0)
 				return true; // empty file always editable
-			const encoding = (await cockpit.spawn(["file", "-bL", "--mime-encoding", path], { superuser: "try" })).trim();
+			const encoding = (await cockpit.spawn(["file", "-bL", "--mime-encoding", "--", path], { superuser: "try" })).trim();
 			if (['us-ascii', 'utf-8'].includes(encoding))
 				return true;
 			if (fileSize === 1 && ['\n', '\t', ' '].includes(await cockpit.file(path).read()))
@@ -188,7 +188,7 @@ export class NavFileLink extends NavFile {
 
 	async open() {
 		var target_path = this.get_link_target_path();
-		var proc_output = await cockpit.spawn(["file", "--mime-type", target_path], { superuser: "try" });
+		var proc_output = await cockpit.spawn(["file", "--mime-type", "--", target_path], { superuser: "try" });
 		var fields = proc_output.split(/:(?=[^:]+$)/); // ensure it's the last : with lookahead
 		var type = fields[1].trim();
 

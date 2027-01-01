@@ -1,3 +1,3 @@
-## Cockpit Navigator 0.5.14-1
+## Cockpit Navigator 0.5.15-1
 
-* fix: remove cockpit-system, cockpit-storaged, cockpit-packagekit from debian dependencies to avoid pulling in network-manager
+* Explicitly end options list before expanding arguments for all spawned commands

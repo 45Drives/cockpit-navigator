@@ -21,68 +21,59 @@ With no command line use needed, you can:
 | ![Edit Contents](doc/ui_editor.png) | ![Edit Preferences](doc/ui_prefs.png) |
 
 # Installation
-## From Github Release
-### Ubuntu
-1. `$ wget https://github.com/45Drives/cockpit-navigator/releases/download/v0.5.10/cockpit-navigator_0.5.10-1focal_all.deb`
-1. `# apt install ./cockpit-navigator_0.5.10-1focal_all.deb`
-### EL7
-1. `# yum install https://github.com/45Drives/cockpit-navigator/releases/download/v0.5.10/cockpit-navigator-0.5.10-1.el7.noarch.rpm`
-### EL8
-1. `# dnf install https://github.com/45Drives/cockpit-navigator/releases/download/v0.5.10/cockpit-navigator-0.5.10-1.el8.noarch.rpm`
-## From Source
-1. Ensure dependencies are installed: `cockpit`, `python3`, `rsync`, `zip`.
-1. `$ git clone https://github.com/45Drives/cockpit-navigator.git`
-1. `$ cd cockpit-navigator`
-1. `$ git checkout <version>` (v0.5.10 is latest)
-1. `# make install`
-## From 45Drives Repositories
-### Automatic Repo Setup with Script
-```sh
-curl -sSL https://repo.45drives.com/setup -o setup-repo.sh
-sudo bash setup-repo.sh
-```
-#### Ubuntu
-```sh
-sudo apt install cockpit-navigator
-```
-#### El7/EL8
-```sh
-sudo dnf install cockpit-navigator
-```
-### Manually
-#### Ubuntu
-1. Import GPG Key
-```sh
-wget -qO - https://repo.45drives.com/key/gpg.asc | sudo gpg --dearmor -o /usr/share/keyrings/45drives-archive-keyring.gpg
-```
-2. Add 45drives.sources
-```sh
-cd /etc/apt/sources.list.d
-sudo curl -sSL https://repo.45drives.com/lists/45drives.sources -o /etc/apt/sources.list.d/45drives.sources
+## Ubuntu 20.04, Ubuntu 22.04
+### From 45Drives Repo (Recommended)
+```bash
+curl -sSL https://repo.45drives.com/setup | sudo bash
 sudo apt update
-```
-3. Install Package
-```sh
 sudo apt install cockpit-navigator
 ```
-#### EL7
-1. Add 45drives.repo
-```sh
-sudo curl -sSL https://repo.45drives.com/lists/45drives.repo -o /etc/yum.repos.d/45drives.repo
-sudo sed -i 's/el8/el7/g;s/EL8/EL7/g' /etc/yum.repos.d/45drives.repo
-sudo yum clean all
-```
-2. Install Package
+### Direct from .deb
+Installing this way may work for other versions of Ubuntu and Debian, but it is unsupported. You won't get automatic updates this way.
 ```bash
-sudo yum install cockpit-navigator
+curl -LO https://github.com/45Drives/cockpit-navigator/releases/download/v0.5.15/cockpit-navigator_0.5.15-1jammy_all.deb
+sudo apt install ./cockpit-navigator_0.5.15-1jammy_all.deb
 ```
-#### EL8
-1. Add 45drives.repo
-```sh
-sudo curl -sSL https://repo.45drives.com/lists/45drives.repo -o /etc/yum.repos.d/45drives.repo
-sudo dnf clean all
-```
-2. Install Package
+## Rocky 8, Rocky 9
+### From 45Drives Repo (Recommended)
 ```bash
+curl -sSL https://repo.45drives.com/setup | sudo bash
 sudo dnf install cockpit-navigator
+```
+### Direct from .rpm
+Installing this way may work for other versions of Rocky/Centos/RHEL/Fedora/etc, but it is unsupported. You won't get automatic updates this way.
+```bash
+# dnf or yum
+sudo dnf install https://github.com/45Drives/cockpit-navigator/releases/download/v0.5.15/cockpit-navigator-0.5.15-1.el8.noarch.rpm
+```
+## Generic Installation from Source
+1. Install Dependencies
+```bash
+# debian-like
+apt install \
+cockpit-bridge \
+python3 \
+rsync \
+zip \
+file \
+coreutils \
+inotify-tools \
+make
+# RHEL-like
+dnf install \
+cockpit-bridge \
+python3 \
+rsync \
+zip \
+file \
+coreutils \
+inotify-tools \
+make
+```
+2. Clone git repo, build, and install
+```bash
+git clone https://github.com/45Drives/cockpit-navigator.git
+cd cockpit-navigator
+make
+sudo make install
 ```

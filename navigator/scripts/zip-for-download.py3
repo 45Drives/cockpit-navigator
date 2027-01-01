@@ -51,7 +51,7 @@ def make_zip(path):
             "message": e
         }))
         sys.exit(1)
-    cmd = ["zip", "-ryq", path, *files]
+    cmd = ["zip", "-ryq", path, "--", *files]
     try:
         child = subprocess.Popen(
             cmd,
