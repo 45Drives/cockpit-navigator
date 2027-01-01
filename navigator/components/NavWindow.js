@@ -532,7 +532,7 @@ export class NavWindow {
 		}
 		var promise = new Promise((resolve, reject) => {
 			var proc = cockpit.spawn(
-				["mkdir", this.pwd().path_str() + "/" + new_dir_name],
+				["mkdir", "--", this.pwd().path_str() + "/" + new_dir_name],
 				{superuser: "try", err: "out"}
 			);
 			proc.done((data) => {
@@ -623,7 +623,7 @@ export class NavWindow {
 		var link_path = this.pwd().path_str() + "/" + link_name;
 		var promise = new Promise((resolve, reject) => {
 			var proc = cockpit.spawn(
-				["ln", "-sn", link_target, link_path],
+				["ln", "-sn", "--", link_target, link_path],
 				{superuser: "try", err: "out"}
 			);
 			proc.done((data) => {

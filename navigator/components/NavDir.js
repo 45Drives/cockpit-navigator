@@ -115,7 +115,7 @@ export class NavDir extends NavEntry {
 	rm() {
 		return new Promise(async (resolve, reject) => {
 			var proc = cockpit.spawn(
-				["rmdir", this.path_str()],
+				["rmdir", "--", this.path_str()],
 				{superuser: "try", err: "out"}
 			);
 			proc.done((data) => {
@@ -140,7 +140,7 @@ export class NavDir extends NavEntry {
 	 */
 	rm_recursive(resolve, reject) {
 		var proc = cockpit.spawn(
-			["rm", "-rf", this.path_str()],
+			["rm", "-rf", "--", this.path_str()],
 			{superuser: "try", err: "out"}
 		);
 		proc.done((data) => {
@@ -254,7 +254,7 @@ export class NavDirLink extends NavDir{
 	rm() {
 		return new Promise((resolve, reject) => {
 			var proc = cockpit.spawn(
-				["rm", "-f", this.path_str()],
+				["rm", "-f", "--", this.path_str()],
 				{superuser: "try", err: "out"}
 			);
 			proc.done((data) => {

@@ -81,10 +81,10 @@ def filter_existing(args, cwd):
     filtered_args = [*split_paths_at_cwd(non_conflicts, cwd), dest]
     return filtered_args
 
-def paste(cmd, args):
+def run_command(argv):
     try:
         child = subprocess.Popen(
-            [*cmd, *args],
+            argv,
             stdout=subprocess.PIPE, stderr=subprocess.PIPE, universal_newlines=True
         )
     except Exception as e:
@@ -103,10 +103,12 @@ def main():
     (options, args) = parser.parse_args()
     cwd = args[0]
     filtered_args = filter_existing(args[1:], cwd)
+    argv = ["rsync", "-aI", "--relative"]
     if options.move:
-        paste(["rsync", "-aI", "--relative", "--remove-source-files"], filtered_args)
-    else:
-        paste(["rsync", "-aI", "--relative"], filtered_args)
+        argv.append("--remove-source-files")
+    argv.append("--")
+    argv.extend(filtered_args)
+    run_command(argv)
     sys.exit(0)
     
 
