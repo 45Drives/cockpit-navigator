@@ -26,7 +26,7 @@ With no command line use needed, you can:
 ```bash
 curl -sSL https://repo.45drives.com/setup | sudo bash
 sudo apt update
-sudo apt install cockpit-file-sharing
+sudo apt install cockpit-navigator
 ```
 ### Direct from .deb
 Installing this way may work for other versions of Ubuntu and Debian, but it is unsupported. You won't get automatic updates this way.
@@ -38,7 +38,7 @@ sudo apt install ./cockpit-navigator_0.5.15-1jammy_all.deb
 ### From 45Drives Repo (Recommended)
 ```bash
 curl -sSL https://repo.45drives.com/setup | sudo bash
-sudo dnf install cockpit-file-sharing
+sudo dnf install cockpit-navigator
 ```
 ### Direct from .rpm
 Installing this way may work for other versions of Rocky/Centos/RHEL/Fedora/etc, but it is unsupported. You won't get automatic updates this way.
