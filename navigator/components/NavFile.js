@@ -192,12 +192,12 @@ export class NavFile extends NavEntry {
 
 	async update_md5() {
 		this.md5 = "Calculating...";
-		this.md5 = (await cockpit.spawn(["md5sum", this.path_str()], { superuser: "try" })).trim().split(/\s+/)[0];
+		this.md5 = (await cockpit.spawn(["md5sum", "--", this.path_str()], { superuser: "try" })).trim().split(/\s+/)[0];
 	}
 
 	async update_sha256() {
 		this.sha256 = "Calculating...";
-		this.sha256 = (await cockpit.spawn(["sha256sum", this.path_str()], { superuser: "try" })).trim().split(/\s+/)[0];
+		this.sha256 = (await cockpit.spawn(["sha256sum", "--", this.path_str()], { superuser: "try" })).trim().split(/\s+/)[0];
 	}
 }
 
