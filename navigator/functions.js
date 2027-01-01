@@ -132,3 +132,20 @@ export function simple_spawn(argv, input = null) {
 			proc.input(input);
 	});
 }
+
+export function has_administrative_access() {
+	return new Promise(async (resolve, reject) => {
+		let perm = cockpit.permission({admin: true});
+		perm.addEventListener("changed", () => {
+			resolve(perm.allowed);
+		});
+		try {
+			perm = await perm;
+		} catch (e) {
+			return reject(e);
+		}
+		if (perm.allowed !== null && perm.allowed !== undefined) {
+			return resolve(perm.allowed);
+		}
+	})
+}

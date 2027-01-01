@@ -21,6 +21,7 @@ import { NavEntry } from "./NavEntry.js";
 import { NavFile, NavFileLink } from "./NavFile.js";
 import { NavDir, NavDirLink } from "./NavDir.js";
 import { NavDownloader } from "./NavDownloader.js";
+import { has_administrative_access } from "../functions.js";
 
 export class NavContextMenu {
 	/**
@@ -226,17 +227,23 @@ export class NavContextMenu {
 		  [ -n "\${TEMPDIR:-}" ] && [[ "$TEMPDIR" == /tmp/navigator-* ]] && rm -rf -- "$TEMPDIR" || :
 		  `;
 			const cmd = [
-			  'systemd-run',
-			  '--user',
-			  '--property=CollectMode=inactive-or-failed',
-			  '--property=RuntimeMaxSec=90000',
-			  '--unit', unitName,
-			  '--setenv=ARCHIVE=' + result['archive-path'],
-			  ...(result['temp-dir'] ? ['--setenv=TEMPDIR=' + result['temp-dir']] : []),
-			  '/bin/bash','-lc', script
-			];		  
-			await cockpit.spawn(cmd, { superuser: 'try', err: 'out' });
-		  }	  
+				'systemd-run',
+				...(await has_administrative_access() ? [] : ['--user']),
+				'--property=CollectMode=inactive-or-failed',
+				'--property=RuntimeMaxSec=90000',
+				'--unit', unitName,
+				'--setenv=ARCHIVE=' + result['archive-path'],
+				...(result['temp-dir'] ? ['--setenv=TEMPDIR=' + result['temp-dir']] : []),
+				'/bin/bash','-lc', script
+			];
+			try {
+				let proc = cockpit.spawn(cmd, { superuser: 'try', err: 'out' });
+				proc.fail((e, data) => console.error("Zip download cleanup failed:", e, data));
+				await proc
+			} catch (e) {
+				console.error(e);
+			}
+		}
 		const downloader = new NavDownloader(download_target);
 		downloader.download();
 	  }
